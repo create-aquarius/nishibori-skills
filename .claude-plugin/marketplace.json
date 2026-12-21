@@ -9,7 +9,7 @@
     {
       "name": "nishibori-profile-page",
       "source": "./plugins/nishibori-profile-page",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "対話から強みや人柄を引き出し、名刺版と詳細版の自己紹介ページを作る（会員向け）"
     }
   ]
