@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skill-delivery": {
+      "type": "http",
+      "url": "https://skill-delivery.nishibori.workers.dev/oauth/mcp"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "nishibori-skills",
+  "interface": {
+    "displayName": "西堀 Skills"
+  },
+  "plugins": [
+    {
+      "name": "nishibori-profile-page",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nishibori-profile-page"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

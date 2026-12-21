@@ -1,0 +1,37 @@
+{
+  "name": "nishibori-profile-page",
+  "version": "0.1.0",
+  "description": "対話から強みや人柄を引き出し、名刺版と詳細版の自己紹介ページを作る（会員向け）",
+  "author": {
+    "name": "西堀",
+    "url": "https://skill-delivery.nishibori.workers.dev"
+  },
+  "homepage": "https://skill-delivery.nishibori.workers.dev",
+  "keywords": [
+    "profile",
+    "japanese",
+    "landing-page"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "自己紹介ページ制作",
+    "shortDescription": "対話から名刺版・詳細版の自己紹介ページを作る",
+    "longDescription": "SNSのプロフィール欄、名刺のQR、紹介や登壇の後に渡せる、自分の活動・作例・連絡先をまとめた日本語の自己紹介ページを、少しずつ質問しながら作ります。手順書はサーバーから毎回最新版が届きます（会員向け）。",
+    "developerName": "西堀",
+    "category": "Design",
+    "websiteURL": "https://skill-delivery.nishibori.workers.dev",
+    "brandColor": "#1F3A5F",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "capabilities": [
+      "Write",
+      "Image generation"
+    ],
+    "defaultPrompt": [
+      "自己紹介ページを作りたいです。足りないことを少しずつ質問しながら進めてください。",
+      "今のプロフィール文を貼るので、名刺版の自己紹介ページにしてください。",
+      "作品写真を主役にした、雑誌風の自己紹介ページを作ってください。"
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}
