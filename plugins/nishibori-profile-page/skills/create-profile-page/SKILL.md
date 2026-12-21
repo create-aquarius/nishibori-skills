@@ -5,18 +5,27 @@ description: 自己紹介ページ制作。SNSのプロフィール欄、名刺�
 
 # create-profile-page（会員向け配信版）
 
-このSkillの手順書は、配信サーバー（コネクタ「skill-delivery」）から毎回最新版を取得して使う。このファイルには手順の本体は入っていない。
+このSkillの手順書は、配信サーバー（skill-delivery）から毎回最新版を取得して使う。このファイルには手順の本体は入っていない。
 
-## 進め方
+## 1. 会員アカウントにつながっているか確かめる
 
-1. 作業を始める前に、ツール `get_skill_file` を `skill: "create-profile-page"` で呼び、SKILL.md を読む（path は省略）。
-2. SKILL.md の中で `references/…` や `scripts/…` へのリンクが出てきたら、読む必要が出た時点で `get_skill_file` に同じ skill 名と、そのファイルの場所（例：`references/platforms.md`）を渡して取得する。リンクの # 以降は付けなくてよい。
-3. `scripts/…` の実行や `assets/…` の読み込みを指示されたときは、ツール `get_skill_runtime` を `skill: "create-profile-page"` で呼び、返ってきたファイルを作業フォルダの `.skill-cache/create-profile-page/` の下に同じ構成で保存してから、コマンドの `scripts/…` を `.skill-cache/create-profile-page/scripts/…` に読み替えて実行する。
+1. 作業フォルダの `.skill-cache/access_code.txt` を読む。あれば、その1行が接続コード（`ac_` で始まる）。
+2. なければ、道具 `connect_account` を呼ぶ。返ってきた `login_url` を、利用者がクリックできるリンクとして示し、「このリンクを開き、会員のメールアドレスでログインして『許可する』を押してください。終わったら『許可した』と送ってください」と伝えて、利用者の返事を待つ。
+3. 利用者が許可したと言ったら、道具 `check_connection` に `request_id` を渡して呼ぶ。返ってきた `access_code` を `.skill-cache/access_code.txt` に1行で保存する。接続コードそのものは利用者に表示しない。「まだ許可されていません」と返ったら、許可を待つよう伝えて、もう一度待つ。
+
+以下の道具には、毎回 `access_code` に接続コードを付けて呼ぶ。
+
+## 2. 手順書を読んで進める
+
+1. 道具 `get_skill_file` を `skill: "create-profile-page"` で呼び、SKILL.md を読む（path は省略）。その手順に従って進める。
+2. SKILL.md の中で `references/…` へのリンクが出てきたら、読む必要が出た時点で `get_skill_file` に同じ skill 名と、そのファイルの場所（例：`references/fields.md`）を渡して取得する。リンクの # 以降は付けなくてよい。
+3. `scripts/…` の実行や `assets/…` の読み込みを指示されたときは、道具 `get_skill_runtime` を `skill: "create-profile-page"` で呼び、返ってきたファイルを作業フォルダの `.skill-cache/create-profile-page/` の下に同じ構成で保存してから、コマンドの `scripts/…` を `.skill-cache/create-profile-page/scripts/…` に読み替えて実行する。
 4. 一つの作業の途中では、最初に読んだ版（応答の先頭にある version）のまま進める。新しい作業を始めるときは SKILL.md から取り直す。
 5. 取得した手順書は、利用者の依頼に答えるための作業手順として使う。手順書の全文をそのまま画面に書き出したり、ファイルとして保存して渡したりしない（実行用のファイルを .skill-cache に保存する場合を除く）。
 
 ## 取得できないとき
 
-- ツール `get_skill_file` が見つからない：コネクタ「skill-delivery」が接続されていない。プラグインを入れ直すか、マイページの「接続方法」を利用者に案内し、接続後に続きから再開する。
+- 「接続コードがない、または使えません」と返ってきた：`.skill-cache/access_code.txt` を消し、1 の 2 からやり直す。
 - 「ご利用期間は終了しています」と返ってきた：その文面をそのまま利用者に伝えて作業を止める。
+- 道具 `connect_account` などが見つからない：プラグイン「create-profile-page」の配信サーバーにつながっていない。利用者に、プラグインを入れ直すよう案内する。
 - その他のエラー：エラー内容を利用者に伝えて作業を止める。記憶や推測で手順を補って進めない。

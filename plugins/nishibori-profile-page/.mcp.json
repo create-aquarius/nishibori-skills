@@ -1,29 +1,8 @@
 {
   "mcpServers": {
     "skill-delivery": {
-      "type": "streamable-http",
-      "url": "https://skill-delivery.nishibori.workers.dev/oauth/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://skill-delivery.nishibori.workers.dev/authorize",
-            "tokenUrl": "https://skill-delivery.nishibori.workers.dev/oauth/token",
-            "registrationUrl": "https://skill-delivery.nishibori.workers.dev/oauth/register",
-            "client": {
-              "mode": "dcr"
-            },
-            "baseScopes": [
-              "mcp:read"
-            ],
-            "defaultScopes": [
-              "mcp:read",
-              "offline_access"
-            ],
-            "resource": "https://skill-delivery.nishibori.workers.dev/oauth/mcp"
-          }
-        }
-      }
+      "type": "http",
+      "url": "https://skill-delivery.nishibori.workers.dev/app/mcp"
     }
   }
 }
