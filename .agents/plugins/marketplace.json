@@ -1,7 +1,7 @@
 {
   "name": "nishibori-skills",
   "interface": {
-    "displayName": "西堀 Skills"
+    "displayName": "AI Tools Studio"
   },
   "plugins": [
     {
