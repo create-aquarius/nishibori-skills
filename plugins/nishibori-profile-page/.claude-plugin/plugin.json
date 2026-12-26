@@ -1,9 +1,9 @@
 {
   "name": "nishibori-profile-page",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "対話から強みや人柄を引き出し、名刺版と詳細版の自己紹介ページを作る（会員向け）",
   "author": {
-    "name": "西堀",
+    "name": "AI Tools Studio",
     "url": "https://skill-delivery.nishibori.workers.dev"
   },
   "homepage": "https://skill-delivery.nishibori.workers.dev",
